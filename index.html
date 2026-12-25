@@ -3,871 +3,1258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GLOWBLUSH COSMETICS — Luxury Makeup &amp; Jewelry</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>GlowBlush Cosmetics — Makeup, Cosmetics & Jewelry</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            blush: {
-              50: '#FFF9FA',
-              100: '#FDF2F4',
-              200: '#F8DDE2',
-              300: '#F2C6CE',
-            },
-            rosegold: {
-              400: '#D49A92',
-              500: '#C98B83',
-              600: '#B76E79',
-              700: '#9A5660',
-            },
-            espresso: {
-              900: '#3E2723',
-              700: '#5D4037',
-              500: '#8D6E63',
-            },
-            cream: '#FFFDFD',
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          boxShadow: {
-            soft: '0 10px 30px -10px rgba(183, 110, 121, 0.15)',
-            card: '0 8px 24px -6px rgba(62, 39, 35, 0.07)',
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #0b0a0c;
+      --surface: #141115;
+      --surface-2: #1d1820;
+      --pink: #f48fb1;
+      --pink-bright: #ff69a8;
+      --pink-soft: #fce4ec;
+      --text: #faf6f8;
+      --muted: #b8a9b2;
+      --border: rgba(244, 143, 177, 0.2);
+      --radius: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
-      background-color: #FFFDFD;
-      color: #3E2723;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
     }
-    .font-serif-luxury {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .bg-blush-gradient {
-      background: linear-gradient(135deg, #FDF2F4 0%, #F8DDE2 55%, #FDF2F4 100%);
+
+    button, input, select, textarea {
+      font-family: inherit;
     }
-    .btn-rosegold {
-      background: linear-gradient(135deg, #C98B83 0%, #B76E79 100%);
-      color: #FFFDFD;
-      transition: all 0.25s ease;
+
+    /* Announcement Bar */
+    .announcement {
+      background: linear-gradient(90deg, #ff5d9e, #f48fb1, #ff5d9e);
+      color: #0b0a0c;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
-    .btn-rosegold:hover {
-      background: linear-gradient(135deg, #B76E79 0%, #9A5660 100%);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px -6px rgba(183, 110, 121, 0.45);
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 10, 12, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    .no-scrollbar::-webkit-scrollbar {
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .brand span {
+      color: var(--pink);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    nav ul a:hover {
+      color: var(--pink);
+      transition: 0.2s;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cart-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.25s;
+    }
+
+    .cart-btn:hover {
+      border-color: var(--pink);
+      background: rgba(244, 143, 177, 0.14);
+    }
+
+    .cart-count {
+      background: var(--pink-bright);
+      color: #0b0a0c;
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(11, 10, 12, 0.92) 0%, rgba(11, 10, 12, 0.65) 55%, rgba(11, 10, 12, 0.25) 100%),
+        url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      color: var(--pink);
+      border: 1px solid var(--border);
+      background: rgba(244, 143, 177, 0.08);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      line-height: 1.1;
+      max-width: 650px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 em {
+      color: var(--pink);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 520px;
+      font-size: 1rem;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--pink-bright), var(--pink));
+      color: #0b0a0c;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 105, 168, 0.35);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px 26px;
+      border-radius: 999px;
+      margin-left: 12px;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    /* Section Commons */
+    section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Category Banners */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .cat-card {
+      position: relative;
+      height: 290px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .cat-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .cat-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 10, 12, 0.9), rgba(11, 10, 12, 0.1));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .cat-overlay h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .cat-overlay span {
+      color: var(--pink);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--pink);
+      color: #0b0a0c;
+      border-color: var(--pink);
+      font-weight: 600;
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      min-width: 230px;
+      outline: none;
+      font-size: 0.88rem;
+    }
+
+    .search-input:focus {
+      border-color: var(--pink);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pink);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+      background: #1a151c;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 10, 12, 0.82);
+      color: var(--pink);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .product-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pink);
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .price {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--pink-soft);
+    }
+
+    .add-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--pink);
+      color: #0b0a0c;
+      border-color: var(--pink);
+      font-weight: 600;
+    }
+
+    /* Checkout Section */
+    .checkout-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 36px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--pink);
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pay-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+
+    .pay-card input {
+      accent-color: var(--pink-bright);
+    }
+
+    .pay-card.active {
+      border-color: var(--pink-bright);
+      background: rgba(255, 105, 168, 0.08);
+    }
+
+    .jazzcash-note {
+      display: none;
+      background: rgba(244, 143, 177, 0.09);
+      border: 1px dashed var(--pink);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.84rem;
+      color: var(--pink-soft);
+      margin-bottom: 18px;
+    }
+
+    .jazzcash-note.show {
+      display: block;
+    }
+
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      height: fit-content;
+    }
+
+    .summary-box h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 14px;
+      font-size: 1.3rem;
+    }
+
+    .summary-items {
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--pink);
+      padding-top: 12px;
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 200;
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: min(400px, 100vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      transition: right 0.3s ease;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cart-item img {
+      width: 62px;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      font-size: 0.85rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #080709;
+      padding: 46px 24px 30px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+
+    .footer-col p, .footer-col a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-col a:hover {
+      color: var(--pink);
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 28px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--pink-bright);
+      color: #0b0a0c;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 999px;
+      z-index: 300;
+      transition: transform 0.3s ease;
+      font-size: 0.88rem;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .checkout-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        display: none;
+      }
+      .cat-grid {
+        grid-template-columns: 1fr;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid, .payment-options, .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full {
+        grid-column: span 1;
+      }
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 10px;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
   <!-- Announcement Bar -->
-  <div class="bg-espresso-900 text-blush-100 text-xs py-2 px-4 text-center tracking-wide">
-    ✨ Free Delivery Across Pakistan on Orders Above <span class="font-semibold text-blush-200">Rs. 3,000</span> &nbsp;|&nbsp; Use code <span class="font-semibold text-blush-200">GLOW10</span> for 10% off
+  <div class="announcement">
+    Curated Makeup, Cosmetics &amp; Jewelry &bull; Cash on Delivery &amp; JazzCash Available Across Pakistan
   </div>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-blush-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <!-- Brand Logo -->
-      <button onclick="showView('shop')" class="flex items-center gap-2.5 text-left group">
-        <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="rgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#D49A92"/>
-              <stop offset="50%" stop-color="#B76E79"/>
-              <stop offset="100%" stop-color="#9A5660"/>
-            </linearGradient>
-          </defs>
-          <circle cx="32" cy="32" r="29" fill="#FDF2F4" stroke="url(#rgGrad)" stroke-width="2"/>
-          <circle cx="32" cy="32" r="25" stroke="url(#rgGrad)" stroke-width="0.8" stroke-dasharray="2 2"/>
-          <text x="50%" y="56%" text-anchor="middle" dominant-baseline="middle" fill="url(#rgGrad)" font-family="'Cormorant Garamond', Georgia, serif" font-size="26" font-weight="700" letter-spacing="-2">GB</text>
-        </svg>
-        <div class="leading-none">
-          <span class="block font-serif-luxury text-lg sm:text-xl font-bold tracking-[0.14em] text-rosegold-600 group-hover:text-rosegold-700 transition">GLOWBLUSH</span>
-          <span class="block text-[9px] sm:text-[10px] tracking-[0.28em] text-espresso-500 uppercase mt-0.5">Cosmetics</span>
-        </div>
-      </button>
-
-      <!-- Nav Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espresso-700">
-        <button onclick="filterFromNav('All')" class="hover:text-rosegold-600 transition">Shop All</button>
-        <button onclick="filterFromNav('Lips')" class="hover:text-rosegold-600 transition">Lips</button>
-        <button onclick="filterFromNav('Eyes')" class="hover:text-rosegold-600 transition">Eyes</button>
-        <button onclick="filterFromNav('Face')" class="hover:text-rosegold-600 transition">Face</button>
-        <button onclick="filterFromNav('Jewelry')" class="hover:text-rosegold-600 transition">Jewelry</button>
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Glow<span>Blush</span> Cosmetics</a>
+      <nav>
+        <ul>
+          <li><a href="#categories">Collections</a></li>
+          <li><a href="#shop">Shop All</a></li>
+          <li><a href="#checkout">Checkout</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </nav>
-
-      <!-- Right Actions -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="authBtn" onclick="showView('auth')" class="flex items-center gap-1.5 text-xs sm:text-sm font-medium px-3 py-2 rounded-full border border-blush-200 hover:border-rosegold-400 hover:bg-blush-50 transition">
-          <svg class="w-4 h-4 text-rosegold-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
-          </svg>
-          <span id="authBtnLabel">Login</span>
-        </button>
-
-        <button onclick="toggleCart(true)" class="relative flex items-center gap-1.5 text-xs sm:text-sm font-medium px-3.5 py-2 rounded-full btn-rosegold">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
-          </svg>
-          <span class="hidden sm:inline">Cart</span>
-          <span id="cartCount" class="ml-0.5 bg-white text-rosegold-700 text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn">
+          Bag <span class="cart-count" id="cartCount">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">New Season Edit 2026</div>
+      <h1>Elevate Your <em>Glow</em> &amp; Signature Style</h1>
+      <p>Luxury everyday makeup, velvet lip colors, luminous cosmetics, and timeless gold-plated jewelry — curated exclusively for you.</p>
+      <div>
+        <a href="#shop" class="btn-primary">Shop Collection</a>
+        <a href="#categories" class="btn-outline">Explore Categories</a>
+      </div>
+    </div>
+  </div>
 
-    <!-- VIEW 1: SHOP / HOME -->
-    <section id="view-shop" class="block">
-      <!-- Hero Banner -->
-      <div class="bg-blush-gradient border-b border-blush-200/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-white/80 border border-rosegold-400/40 text-rosegold-700 text-xs font-semibold tracking-widest uppercase">
-              New Pre-Launch Collection
-            </span>
-            <h1 class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso-900 leading-[1.1]">
-              Soft Glow, Timeless <span class="italic text-rosegold-600">Elegance.</span>
-            </h1>
-            <p class="text-sm sm:text-base text-espresso-700 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Curated everyday makeup essentials and minimal rose-gold jewelry crafted for campus mornings, effortless glam, and late-night plans.
-            </p>
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-              <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})" class="btn-rosegold px-7 py-3 rounded-full text-sm font-semibold tracking-wide">
-                Shop Collection
-              </button>
-              <button onclick="filterFromNav('Jewelry'); document.getElementById('catalog').scrollIntoView({behavior:'smooth'})" class="px-7 py-3 rounded-full text-sm font-semibold border border-rosegold-500 text-rosegold-700 bg-white/70 hover:bg-white transition">
-                Explore Jewelry
-              </button>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 flex justify-center">
-            <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-white/70 border border-rosegold-400/30 shadow-soft flex flex-col items-center justify-center p-8 text-center">
-              <div class="absolute inset-3 rounded-full border border-dashed border-rosegold-400/50"></div>
-              <span class="font-serif-luxury text-6xl font-bold text-rosegold-600 tracking-tighter">GB</span>
-              <p class="font-serif-luxury text-xl font-semibold text-espresso-900 mt-1">GlowBlush Essentials</p>
-              <p class="text-xs text-espresso-500 mt-1">Makeup • Cosmetics • Jewelry</p>
-              <span class="mt-4 px-3 py-1 rounded-full bg-blush-100 text-rosegold-700 text-[11px] font-semibold">
-                100% Curated Beauty
-              </span>
-            </div>
-          </div>
+  <!-- Categories -->
+  <section id="categories">
+    <div class="section-head">
+      <h2>Shop by Category</h2>
+      <p>Pure beauty essentials and statement jewelry — crafted to stand out.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterFromBanner('Makeup')">
+        <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85" alt="Makeup Collection" />
+        <div class="cat-overlay">
+          <h3>Makeup</h3>
+          <span>Lips, Eyes &amp; Face</span>
         </div>
       </div>
-
-      <!-- Product Catalog -->
-      <div id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-rosegold-600">Our Collection</p>
-            <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-espresso-900 mt-1">Shop Makeup &amp; Jewelry</h2>
-          </div>
-
-          <!-- Search -->
-          <div class="relative w-full sm:w-72">
-            <input id="searchInput" oninput="renderProducts()" type="text" placeholder="Search lip tint, hoops, blush..." class="w-full pl-10 pr-4 py-2.5 text-sm rounded-full border border-blush-200 bg-blush-50/60 focus:outline-none focus:border-rosegold-500 focus:bg-white transition" />
-            <svg class="w-4 h-4 text-espresso-500 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Category Filter Pills -->
-        <div id="categoryFilters" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-8">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Product Grid -->
-        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Populated by JS -->
+      <div class="cat-card" onclick="filterFromBanner('Cosmetics')">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=85" alt="Cosmetics Collection" />
+        <div class="cat-overlay">
+          <h3>Cosmetics</h3>
+          <span>Palettes, Glow &amp; Tools</span>
         </div>
       </div>
-    </section>
-
-    <!-- VIEW 2: LOGIN / SIGNUP -->
-    <section id="view-auth" class="hidden py-12 sm:py-16 px-4 bg-blush-50/50 min-h-[75vh] flex items-center justify-center">
-      <div class="w-full max-w-md bg-white rounded-3xl border border-blush-200 shadow-soft p-7 sm:p-9">
-        <div class="text-center mb-6">
-          <div class="w-14 h-14 mx-auto rounded-full bg-blush-100 border border-rosegold-400/50 flex items-center justify-center mb-3">
-            <span class="font-serif-luxury text-2xl font-bold text-rosegold-600">GB</span>
-          </div>
-          <h2 id="authTitle" class="font-serif-luxury text-3xl font-bold text-espresso-900">Welcome Back</h2>
-          <p id="authSubtitle" class="text-xs sm:text-sm text-espresso-500 mt-1">Sign in to your GlowBlush account for faster checkout</p>
-        </div>
-
-        <!-- Tabs -->
-        <div class="grid grid-cols-2 bg-blush-100 p-1 rounded-full mb-6">
-          <button id="tabLogin" onclick="setAuthMode('login')" class="py-2 text-xs sm:text-sm font-semibold rounded-full bg-white text-espresso-900 shadow-sm transition">Login</button>
-          <button id="tabSignup" onclick="setAuthMode('signup')" class="py-2 text-xs sm:text-sm font-semibold rounded-full text-espresso-500 hover:text-espresso-900 transition">Sign Up</button>
-        </div>
-
-        <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
-          <div id="signupNameField" class="hidden">
-            <label class="block text-xs font-semibold text-espresso-700 mb-1">Full Name</label>
-            <input id="authName" type="text" placeholder="Ayesha Khan" class="w-full px-4 py-2.5 text-sm rounded-xl border border-blush-200 focus:outline-none focus:border-rosegold-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-espresso-700 mb-1">Email Address</label>
-            <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 text-sm rounded-xl border border-blush-200 focus:outline-none focus:border-rosegold-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-espresso-700 mb-1">Password</label>
-            <input id="authPassword" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 text-sm rounded-xl border border-blush-200 focus:outline-none focus:border-rosegold-500" />
-          </div>
-
-          <button id="authSubmitBtn" type="submit" class="w-full py-3 rounded-full text-sm font-semibold btn-rosegold mt-2">
-            Login to Account
-          </button>
-        </form>
-
-        <div class="relative my-6">
-          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-blush-200"></div></div>
-          <div class="relative flex justify-center text-xs"><span class="bg-white px-3 text-espresso-500">or</span></div>
-        </div>
-
-        <button onclick="continueAsGuest()" class="w-full py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-blush-200 text-espresso-700 hover:bg-blush-50 transition">
-          Continue as Guest
-        </button>
-
-        <div id="loggedInPanel" class="hidden mt-6 pt-5 border-t border-blush-200 text-center">
-          <p class="text-xs text-espresso-500 mb-2">Signed in as <span id="loggedInUserText" class="font-semibold text-espresso-900"></span></p>
-          <div class="flex gap-2 justify-center">
-            <button onclick="showView('shop')" class="px-4 py-2 rounded-full text-xs font-semibold btn-rosegold">Go to Shop</button>
-            <button onclick="logoutUser()" class="px-4 py-2 rounded-full text-xs font-semibold border border-blush-200 text-espresso-700 hover:bg-blush-50">Logout</button>
-          </div>
+      <div class="cat-card" onclick="filterFromBanner('Jewelry')">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85" alt="Jewelry Collection" />
+        <div class="cat-overlay">
+          <h3>Jewelry</h3>
+          <span>Necklaces, Rings &amp; Hoops</span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- VIEW 3: CHECKOUT -->
-    <section id="view-checkout" class="hidden py-10 sm:py-14 px-4 bg-blush-50/40">
-      <div class="max-w-5xl mx-auto">
-        <button onclick="showView('shop')" class="inline-flex items-center gap-1.5 text-sm font-medium text-rosegold-700 hover:text-espresso-900 mb-6">
-          ← Back to Shop
-        </button>
+  <!-- Shop Section -->
+  <section id="shop">
+    <div class="section-head">
+      <h2>Featured Collection</h2>
+      <p>Handpicked bestsellers in makeup, cosmetics, and fine fashion jewelry.</p>
+    </div>
 
-        <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-espresso-900 mb-8">Checkout</h2>
+    <div class="filter-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-cat="All">All</button>
+        <button class="filter-btn" data-cat="Makeup">Makeup</button>
+        <button class="filter-btn" data-cat="Cosmetics">Cosmetics</button>
+        <button class="filter-btn" data-cat="Jewelry">Jewelry</button>
+      </div>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search lipstick, hoops, palette..." />
+    </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Form -->
-          <form onsubmit="placeOrder(event)" class="lg:col-span-7 bg-white rounded-3xl border border-blush-200 p-6 sm:p-8 shadow-card space-y-6">
-            <div>
-              <h3 class="font-serif-luxury text-2xl font-semibold text-espresso-900 mb-4">1. Shipping Details</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-semibold text-espresso-700 mb-1">Full Name *</label>
-                  <input id="shipName" required type="text" placeholder="Enter your full name" class="w-full px-4 py-2.5 text-sm rounded-xl border border-blush-200 focus:outline-none focus:border-rosegold-500" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-espresso-700 mb-1">Phone Number *</label>
-                  <input id="shipPhone" required type="tel" placeholder="03XX-XXXXXXX" class="w-full px-4 py-2.5 text-sm rounded-xl border border-blush-200 focus:outline-none focus:border-rosegold-500" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-espresso-700 mb-1">City *</label>
-                  <input id="shipCity" required type="text" placeholder="Sialkot / Lahore / Karachi" class="w-full px-4 py-2.5 text-sm rounded-xl border border-blush-200 focus:outline-none focus:border-rosegold-500" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-semibold text-espresso-700 mb-1">Complete Address *</label>
-                  <textarea id="shipAddress" required rows="2" placeholder="House/Street, Area, Landmark..." class="w-full px-4 py-2.5 text-sm rounded-xl border border-blush-200 focus:outline-none focus:border-rosegold-500"></textarea>
-                </div>
-              </div>
-            </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
 
-            <!-- Payment Method -->
-            <div class="pt-4 border-t border-blush-200">
-              <h3 class="font-serif-luxury text-2xl font-semibold text-espresso-900 mb-4">2. Payment Method</h3>
-              <div class="space-y-3">
-                <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-blush-200 cursor-pointer hover:bg-blush-50 transition">
-                  <input type="radio" name="payment" value="Cash on Delivery (COD)" checked onchange="toggleJazzCashBox()" class="accent-[#B76E79]" />
-                  <div>
-                    <p class="text-sm font-semibold text-espresso-900">Cash on Delivery (COD)</p>
-                    <p class="text-xs text-espresso-500">Pay cash when your parcel arrives</p>
-                  </div>
-                </label>
+  <!-- Checkout Section -->
+  <section id="checkout">
+    <div class="section-head">
+      <h2>Checkout</h2>
+      <p>Complete your order details below. We will confirm your order via email or phone.</p>
+    </div>
 
-                <label class="flex flex-col gap-2 p-3.5 rounded-2xl border border-blush-200 cursor-pointer hover:bg-blush-50 transition">
-                  <div class="flex items-center gap-3">
-                    <input type="radio" name="payment" value="JazzCash / Easypaisa" onchange="toggleJazzCashBox()" class="accent-[#B76E79]" />
-                    <div>
-                      <p class="text-sm font-semibold text-espresso-900">JazzCash / Easypaisa</p>
-                      <p class="text-xs text-espresso-500">Send payment to our JazzCash number below</p>
-                    </div>
-                  </div>
-                  <div id="jazzCashDetails" class="hidden ml-7 bg-blush-50 border border-blush-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                    <div>
-                      <p class="text-[11px] text-espresso-500">JazzCash Number</p>
-                      <p class="text-sm font-bold text-rosegold-700 tracking-wide">03499557890</p>
-                    </div>
-                    <button type="button" onclick="copyJazzCash(event)" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white border border-rosegold-400 text-rosegold-700 hover:bg-blush-100 transition">
-                      Copy
-                    </button>
-                  </div>
-                </label>
-
-                <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-blush-200 cursor-pointer hover:bg-blush-50 transition">
-                  <input type="radio" name="payment" value="Bank Transfer" onchange="toggleJazzCashBox()" class="accent-[#B76E79]" />
-                  <div>
-                    <p class="text-sm font-semibold text-espresso-900">Bank Transfer</p>
-                    <p class="text-xs text-espresso-500">Direct online bank transfer</p>
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <button type="submit" class="w-full py-3.5 rounded-full text-sm font-semibold btn-rosegold">
-              Place Order Now
-            </button>
-          </form>
-
-          <!-- Order Summary -->
-          <div class="lg:col-span-5">
-            <div class="bg-white rounded-3xl border border-blush-200 p-6 shadow-card sticky top-24">
-              <h3 class="font-serif-luxury text-2xl font-semibold text-espresso-900 mb-4">Order Summary</h3>
-              <div id="checkoutItems" class="space-y-3 max-h-64 overflow-y-auto pr-1 mb-5">
-                <!-- Populated by JS -->
-              </div>
-
-              <div class="space-y-2.5 text-sm border-t border-blush-200 pt-4">
-                <div class="flex justify-between text-espresso-700">
-                  <span>Subtotal</span>
-                  <span id="checkoutSubtotal">Rs. 0</span>
-                </div>
-                <div class="flex justify-between text-espresso-700">
-                  <span>Delivery</span>
-                  <span id="checkoutDelivery">Rs. 250</span>
-                </div>
-                <div class="flex justify-between font-bold text-base text-espresso-900 pt-2 border-t border-blush-200">
-                  <span>Total</span>
-                  <span id="checkoutTotal">Rs. 0</span>
-                </div>
-              </div>
-            </div>
+    <div class="checkout-wrapper">
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName">Full Name *</label>
+            <input type="text" id="custName" required placeholder="Ayesha Khan" />
+          </div>
+          <div class="form-group">
+            <label for="custEmail">Email Address *</label>
+            <input type="email" id="custEmail" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Phone / WhatsApp *</label>
+            <input type="tel" id="custPhone" required placeholder="03XX-XXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label for="custCity">City *</label>
+            <input type="text" id="custCity" required placeholder="Sialkot / Lahore / Karachi" />
+          </div>
+          <div class="form-group full">
+            <label for="custAddress">Complete Delivery Address *</label>
+            <textarea id="custAddress" rows="3" required placeholder="House #, Street, Area / Sector"></textarea>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- VIEW 4: ORDER CONFIRMATION -->
-    <section id="view-confirmation" class="hidden py-16 px-4 bg-blush-50/40 min-h-[75vh] flex items-center justify-center">
-      <div class="w-full max-w-lg bg-white rounded-3xl border border-blush-200 shadow-soft p-8 sm:p-10 text-center">
-        <div class="w-16 h-16 mx-auto rounded-full bg-blush-100 border border-rosegold-400 flex items-center justify-center mb-5">
-          <svg class="w-8 h-8 text-rosegold-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-          </svg>
-        </div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-rosegold-600">Order Confirmed</p>
-        <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-espresso-900 mt-1">Thank You for Shopping!</h2>
-        <p class="text-sm text-espresso-600 mt-2">
-          Your order <span id="confirmedOrderId" class="font-semibold text-espresso-900">#GB-1024</span> has been received. We’ll contact you shortly to confirm dispatch.
-        </p>
-
-        <div id="confirmedSummary" class="mt-6 bg-blush-50 rounded-2xl p-4 text-left text-xs sm:text-sm space-y-1.5 border border-blush-200">
-          <!-- Populated by JS -->
+        <label style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:10px;">Select Payment Method *</label>
+        <div class="payment-options">
+          <label class="pay-card active" id="codCard">
+            <input type="radio" name="payment" value="Cash on Delivery" checked />
+            Cash on Delivery (COD)
+          </label>
+          <label class="pay-card" id="jcCard">
+            <input type="radio" name="payment" value="JazzCash" />
+            JazzCash Mobile Wallet
+          </label>
         </div>
 
-        <button onclick="continueShopping()" class="mt-7 w-full sm:w-auto px-8 py-3.5 rounded-full text-sm font-semibold btn-rosegold">
-          Continue Shopping
-        </button>
-      </div>
-    </section>
+        <div class="jazzcash-note" id="jazzcashNote">
+          <strong>JazzCash Payment Instructions:</strong><br />
+          Order place karne ke baad apna screenshot aur Order ID hamari email
+          <a href="mailto:support@glowblushcosmetics.me" style="color:var(--pink); text-decoration:underline;">support@glowblushcosmetics.me</a>
+          par bhej dein. Verification ke baad aapka parcel dispatch kar diya jayega.
+        </div>
 
-  </main>
+        <button type="submit" class="btn-primary" style="width:100%;">Place Order</button>
+      </form>
+
+      <div class="summary-box">
+        <h3>Order Summary</h3>
+        <div class="summary-items" id="summaryItems">
+          <p style="color:var(--muted); font-size:0.86rem;">Your bag is empty.</p>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>PKR 200</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="summaryTotal">PKR 0</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
-  <footer class="bg-espresso-900 text-blush-100 py-10 px-4 mt-16">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div>
-        <p class="font-serif-luxury text-xl font-bold tracking-[0.14em] text-blush-200">GLOWBLUSH COSMETICS</p>
-        <p class="text-xs text-blush-100/70 mt-1">Curated Makeup, Cosmetics &amp; Jewelry • @glowblush.cosmetics</p>
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <a href="#" class="brand" style="display:inline-block; margin-bottom:10px;">Glow<span>Blush</span> Cosmetics</a>
+        <p>Curated Makeup, Cosmetics &amp; Jewelry for bold, effortless everyday beauty.</p>
+        <p>Instagram: @glowblush.cosmetics</p>
       </div>
-      <p class="text-xs text-blush-100/60">© 2026 GlowBlush Cosmetics. All rights reserved.</p>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#categories">Collections</a>
+        <a href="#shop">Shop All</a>
+        <a href="#checkout">Checkout</a>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Support</h4>
+        <a href="mailto:support@glowblushcosmetics.me">support@glowblushcosmetics.me</a>
+        <p>Payments: Cash on Delivery &amp; JazzCash</p>
+        <p>Nationwide Delivery Across Pakistan</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 GlowBlush Cosmetics &bull; All Rights Reserved &bull;
+      <a href="mailto:support@glowblushcosmetics.me" style="color:var(--pink);">support@glowblushcosmetics.me</a>
     </div>
   </footer>
 
-  <!-- Product Detail Modal -->
-  <div id="productModal" class="hidden fixed inset-0 z-50 bg-espresso-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-blush-200 grid grid-cols-1 sm:grid-cols-2 relative">
-      <button onclick="closeProductModal()" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 text-espresso-900 flex items-center justify-center shadow hover:bg-blush-100">✕</button>
-      <div id="modalImageBox" class="h-64 sm:h-auto flex items-center justify-center p-6"></div>
-      <div class="p-6 sm:p-7 flex flex-col justify-between">
-        <div>
-          <span id="modalCategory" class="text-[11px] font-semibold uppercase tracking-widest text-rosegold-600"></span>
-          <h3 id="modalTitle" class="font-serif-luxury text-2xl font-bold text-espresso-900 mt-1"></h3>
-          <p id="modalPrice" class="text-lg font-bold text-rosegold-700 mt-1"></p>
-          <p id="modalDesc" class="text-xs sm:text-sm text-espresso-600 mt-3 leading-relaxed"></p>
-
-          <div class="mt-5">
-            <p class="text-xs font-semibold text-espresso-700 mb-2">Select Shade / Option:</p>
-            <div id="modalOptions" class="flex flex-wrap gap-2"></div>
-          </div>
-        </div>
-        <button id="modalAddBtn" class="mt-6 w-full py-3 rounded-full text-sm font-semibold btn-rosegold">
-          Add to Cart
-        </button>
-      </div>
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3 style="font-family:'Playfair Display', serif;">Your Shopping Bag</h3>
+      <button class="close-btn" id="closeCartBtn">&times;</button>
     </div>
-  </div>
-
-  <!-- Slide-Over Cart Drawer -->
-  <div id="cartDrawer" class="hidden fixed inset-0 z-50 flex justify-end">
-    <div onclick="toggleCart(false)" class="absolute inset-0 bg-espresso-900/40 backdrop-blur-xs"></div>
-    <div class="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
-      <div class="p-5 border-b border-blush-200 flex items-center justify-between">
-        <h3 class="font-serif-luxury text-2xl font-bold text-espresso-900">Your Bag</h3>
-        <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full hover:bg-blush-100 flex items-center justify-center text-espresso-700">✕</button>
+    <div class="drawer-items" id="drawerItems"></div>
+    <div>
+      <div class="summary-total" style="margin-bottom:14px;">
+        <span>Subtotal</span>
+        <span id="drawerSubtotal">PKR 0</span>
       </div>
-
-      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
-        <!-- Populated by JS -->
-      </div>
-
-      <div class="p-5 border-t border-blush-200 bg-blush-50/60 space-y-3">
-        <div class="flex justify-between text-sm text-espresso-700">
-          <span>Subtotal</span>
-          <span id="cartSubtotal" class="font-semibold text-espresso-900">Rs. 0</span>
-        </div>
-        <p id="freeDeliveryNote" class="text-xs text-rosegold-700 bg-white px-3 py-2 rounded-xl border border-blush-200 text-center">
-          Add Rs. 3,000 more for Free Delivery
-        </p>
-        <button onclick="goToCheckout()" class="w-full py-3.5 rounded-full text-sm font-semibold btn-rosegold">
-          Proceed to Checkout
-        </button>
-      </div>
+      <a href="#checkout" class="btn-primary" style="display:block; text-align:center;" id="goCheckoutBtn">Proceed to Checkout</a>
     </div>
-  </div>
+  </aside>
 
   <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-espresso-900 text-blush-50 px-5 py-3 rounded-full text-xs sm:text-sm font-medium shadow-lg"></div>
+  <div class="toast" id="toast">Added to bag</div>
 
   <script>
     const PRODUCTS = [
       {
         id: 1,
-        name: "Velvet Rose Lip Gloss & Tint",
-        category: "Lips",
-        price: 950,
+        name: "Velvet Matte Lipstick — Rose Dusk",
+        category: "Makeup",
         badge: "Bestseller",
-        colorBg: "from-[#FCE4EC] to-[#F8BBD0]",
-        icon: "💄",
-        desc: "Non-sticky mirror-shine lip gloss infused with a soft rosy tint for all-day campus wear.",
-        options: ["Blush Pink", "Berry Nude", "Rosewood"]
+        price: 1450,
+        desc: "Rich, non-drying matte pigment with all-day satin comfort.",
+        img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=85"
       },
       {
         id: 2,
-        name: "Silk Petal Cream Blush",
-        category: "Face",
-        price: 1250,
+        name: "Silk Glow Eyeshadow Palette",
+        category: "Cosmetics",
         badge: "New",
-        colorBg: "from-[#FDF2F4] to-[#F2C6CE]",
-        icon: "🌸",
-        desc: "Buildable cream-to-powder blush that melts effortlessly into skin for a natural flushed glow.",
-        options: ["Soft Peony", "Coral Dream", "Dusty Rose"]
+        price: 2950,
+        desc: "12 ultra-blendable rose, champagne, and bronze shades.",
+        img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=85"
       },
       {
         id: 3,
-        name: "Luxe Volume Mascara",
-        category: "Eyes",
-        price: 1100,
-        badge: "Popular",
-        colorBg: "from-[#F3E5F5] to-[#F8DDE2]",
-        icon: "✨",
-        desc: "Smudge-proof lengthening and curling mascara with a precision wand for wispy lashes.",
-        options: ["Jet Black", "Soft Brown"]
+        name: "Blush Luxe Powder Compact",
+        category: "Makeup",
+        badge: "Trending",
+        price: 1850,
+        desc: "Soft-focus silky blush that blends effortlessly for a natural flush.",
+        img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85"
       },
       {
         id: 4,
-        name: "Rose Gold Layered Necklace",
-        category: "Jewelry",
-        price: 1850,
-        badge: "Trending",
-        colorBg: "from-[#FFF3E0] to-[#F8DDE2]",
-        icon: "📿",
-        desc: "Delicate triple-chain rose gold necklace with minimalist shimmer pendants.",
-        options: ["Rose Gold", "Classic Gold"]
+        name: "Luminous Liquid Foundation",
+        category: "Cosmetics",
+        badge: "Top Rated",
+        price: 2600,
+        desc: "Breathable medium-to-full coverage with a radiant velvet finish.",
+        img: "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=800&q=85"
       },
       {
         id: 5,
-        name: "Everyday Mini Hoop Earrings",
+        name: "Gold Layered Chain Necklace",
         category: "Jewelry",
-        price: 890,
-        badge: "Must-Have",
-        colorBg: "from-[#FDF2F4] to-[#FFE0B2]",
-        icon: "💎",
-        desc: "Lightweight, tarnish-resistant rose gold hoops designed for comfortable all-day wear.",
-        options: ["12mm Small", "18mm Medium"]
+        badge: "Limited",
+        price: 2150,
+        desc: "18k gold-plated delicate layered chain designed for everyday elegance.",
+        img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85"
       },
       {
         id: 6,
-        name: "Champagne Shimmer Highlighter",
-        category: "Face",
-        price: 1350,
-        badge: "Glow Pick",
-        colorBg: "from-[#FFF8E1] to-[#F8DDE2]",
-        icon: "🌟",
-        desc: "Ultra-fine pressed powder highlighter that delivers a soft, lit-from-within radiance.",
-        options: ["Rose Quartz", "Golden Pearl"]
+        name: "Pearl & Gold Statement Earrings",
+        category: "Jewelry",
+        badge: "Bestseller",
+        price: 1650,
+        desc: "Lightweight freshwater-style pearl drops finished in polished gold.",
+        img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85"
       },
       {
         id: 7,
-        name: "Precision Matte Eyeliner Pen",
-        category: "Eyes",
-        price: 750,
+        name: "Pro Makeup Brush Set (Rose Gold)",
+        category: "Cosmetics",
         badge: "Essential",
-        colorBg: "from-[#FCE4EC] to-[#E1BEE7]",
-        icon: "🖊️",
-        desc: "Waterproof felt-tip liner for crisp everyday wings in a single stroke.",
-        options: ["Deep Black"]
+        price: 2400,
+        desc: "Soft vegan bristles with sleek matte black and rose gold handles.",
+        img: "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=800&q=85"
       },
       {
         id: 8,
-        name: "Dainty Crystal Stack Rings",
+        name: "Crystal Solitaire Gold Ring Set",
         category: "Jewelry",
-        price: 1450,
-        badge: "Limited",
-        colorBg: "from-[#FDF2F4] to-[#F8BBD0]",
-        icon: "💍",
-        desc: "Set of 3 adjustable rose gold stacking rings accented with subtle cubic zirconia stones.",
-        options: ["Adjustable Set"]
+        badge: "New",
+        price: 1350,
+        desc: "Stackable minimal gold rings accented with sparkling zirconia stones.",
+        img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85"
       }
     ];
 
-    const CATEGORIES = ["All", "Lips", "Eyes", "Face", "Jewelry"];
+    let cart = JSON.parse(localStorage.getItem("glowblush_cart") || "[]");
     let activeCategory = "All";
-    let cart = JSON.parse(localStorage.getItem("gb_cart") || "[]");
-    let currentUser = JSON.parse(localStorage.getItem("gb_user") || "null");
-    let authMode = "login";
-    let selectedModalOption = "";
 
-    function formatRs(num) {
-      return "Rs. " + num.toLocaleString("en-PK");
-    }
+    const productGrid = document.getElementById("productGrid");
+    const cartCount = document.getElementById("cartCount");
+    const drawerItems = document.getElementById("drawerItems");
+    const drawerSubtotal = document.getElementById("drawerSubtotal");
+    const summaryItems = document.getElementById("summaryItems");
+    const summaryTotal = document.getElementById("summaryTotal");
+    const toast = document.getElementById("toast");
 
     function showToast(msg) {
-      const toast = document.getElementById("toast");
       toast.textContent = msg;
-      toast.classList.remove("hidden");
-      setTimeout(() => toast.classList.add("hidden"), 2500);
-    }
-
-    function showView(viewName) {
-      ["shop", "auth", "checkout", "confirmation"].forEach(v => {
-        document.getElementById("view-" + v).classList.add("hidden");
-      });
-      document.getElementById("view-" + viewName).classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (viewName === "checkout") {
-        renderCheckoutSummary();
-        toggleJazzCashBox();
-      }
-      if (viewName === "auth") updateAuthUI();
-    }
-
-    function filterFromNav(cat) {
-      activeCategory = cat;
-      showView("shop");
-      renderCategories();
-      renderProducts();
-    }
-
-    function renderCategories() {
-      const wrap = document.getElementById("categoryFilters");
-      wrap.innerHTML = CATEGORIES.map(cat => {
-        const active = cat === activeCategory;
-        return `<button onclick="activeCategory='${cat}'; renderCategories(); renderProducts();"
-          class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
-            active
-              ? "btn-rosegold shadow-sm"
-              : "bg-white border border-blush-200 text-espresso-700 hover:border-rosegold-400"
-          }">${cat}</button>`;
-      }).join("");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
     function renderProducts() {
-      const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const grid = document.getElementById("productGrid");
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
       const filtered = PRODUCTS.filter(p => {
         const matchCat = activeCategory === "All" || p.category === activeCategory;
-        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-        return matchCat && matchQuery;
+        const matchSearch = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
       });
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-espresso-500 text-sm">No products found matching your search.</div>`;
+        productGrid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center;">No products found.</p>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(p => `
-        <div class="bg-white rounded-3xl border border-blush-200 overflow-hidden shadow-card hover:shadow-soft transition flex flex-col">
-          <button onclick="openProductModal(${p.id})" class="relative h-52 bg-gradient-to-br ${p.colorBg} flex items-center justify-center group">
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-[10px] font-bold uppercase tracking-wider text-rosegold-700">${p.badge}</span>
-            <span class="text-6xl group-hover:scale-110 transition duration-300">${p.icon}</span>
-          </button>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-rosegold-600">${p.category}</p>
-              <button onclick="openProductModal(${p.id})" class="text-left font-serif-luxury text-xl font-bold text-espresso-900 mt-0.5 hover:text-rosegold-600 transition">${p.name}</button>
-              <p class="text-sm font-bold text-espresso-900 mt-1">${formatRs(p.price)}</p>
+      productGrid.innerHTML = filtered.map(p => `
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            <span class="badge">${p.badge}</span>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">${p.category}</div>
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-desc">${p.desc}</p>
+            <div class="product-bottom">
+              <span class="price">PKR ${p.price.toLocaleString()}</span>
+              <button class="add-btn" onclick="addToCart(${p.id})">Add to Bag</button>
             </div>
-            <button onclick="addToCart(${p.id}, '${p.options[0]}')" class="mt-4 w-full py-2.5 rounded-full text-xs font-semibold btn-rosegold">
-              Add to Cart
-            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function saveAndRenderCart() {
+      localStorage.setItem("glowblush_cart", JSON.stringify(cart));
+      const totalQty = cart.reduce((s, item) => s + item.qty, 0);
+      const subtotal = cart.reduce((s, item) => s + item.price * item.qty, 0);
+
+      cartCount.textContent = totalQty;
+      drawerSubtotal.textContent = `PKR ${subtotal.toLocaleString()}`;
+
+      if (!cart.length) {
+        drawerItems.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:40px;">Your bag is currently empty.</p>`;
+        summaryItems.innerHTML = `<p style="color:var(--muted); font-size:0.86rem;">Your bag is empty.</p>`;
+        summaryTotal.textContent = "PKR 0";
+        return;
+      }
+
+      drawerItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}" />
+          <div class="cart-item-info">
+            <div><strong>${item.name}</strong></div>
+            <div style="color:var(--pink);">PKR ${(item.price * item.qty).toLocaleString()}</div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
           </div>
         </div>
       `).join("");
-    }
 
-    function openProductModal(id) {
-      const p = PRODUCTS.find(item => item.id === id);
-      if (!p) return;
-      selectedModalOption = p.options[0];
-      document.getElementById("modalImageBox").className = `h-64 sm:h-auto flex items-center justify-center p-6 bg-gradient-to-br ${p.colorBg}`;
-      document.getElementById("modalImageBox").innerHTML = `<span class="text-8xl">${p.icon}</span>`;
-      document.getElementById("modalCategory").textContent = p.category;
-      document.getElementById("modalTitle").textContent = p.name;
-      document.getElementById("modalPrice").textContent = formatRs(p.price);
-      document.getElementById("modalDesc").textContent = p.desc;
-
-      const optWrap = document.getElementById("modalOptions");
-      optWrap.innerHTML = p.options.map((opt, idx) => `
-        <button onclick="selectOption(this, '${opt}')" class="opt-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
-          idx === 0 ? "bg-espresso-900 text-white border-espresso-900" : "bg-white text-espresso-700 border-blush-200 hover:border-rosegold-400"
-        }">${opt}</button>
+      summaryItems.innerHTML = cart.map(item => `
+        <div class="summary-row">
+          <span>${item.name} &times; ${item.qty}</span>
+          <span>PKR ${(item.price * item.qty).toLocaleString()}</span>
+        </div>
       `).join("");
 
-      document.getElementById("modalAddBtn").onclick = () => {
-        addToCart(p.id, selectedModalOption);
-        closeProductModal();
-      };
-      document.getElementById("productModal").classList.remove("hidden");
+      summaryTotal.textContent = `PKR ${(subtotal + 200).toLocaleString()}`;
     }
 
-    function selectOption(btn, opt) {
-      selectedModalOption = opt;
-      document.querySelectorAll(".opt-pill").forEach(el => {
-        el.className = "opt-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition bg-white text-espresso-700 border-blush-200 hover:border-rosegold-400";
-      });
-      btn.className = "opt-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition bg-espresso-900 text-white border-espresso-900";
-    }
-
-    function closeProductModal() {
-      document.getElementById("productModal").classList.add("hidden");
-    }
-
-    function saveCart() {
-      localStorage.setItem("gb_cart", JSON.stringify(cart));
-      updateCartUI();
-    }
-
-    function addToCart(productId, option) {
-      const p = PRODUCTS.find(x => x.id === productId);
-      const existing = cart.find(i => i.id === productId && i.option === option);
+    function addToCart(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      const existing = cart.find(i => i.id === id);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ id: p.id, name: p.name, price: p.price, icon: p.icon, option, qty: 1 });
+        cart.push({ ...prod, qty: 1 });
       }
-      saveCart();
-      showToast(`${p.name} added to bag`);
+      saveAndRenderCart();
+      showToast(`${prod.name} added to bag`);
     }
 
-    function updateQty(index, delta) {
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) cart.splice(index, 1);
-      saveCart();
-    }
-
-    function updateCartUI() {
-      const count = cart.reduce((sum, i) => sum + i.qty, 0);
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      document.getElementById("cartCount").textContent = count;
-      document.getElementById("cartSubtotal").textContent = formatRs(subtotal);
-
-      const note = document.getElementById("freeDeliveryNote");
-      if (subtotal >= 3000) {
-        note.textContent = "🎉 You unlocked Free Delivery across Pakistan!";
-      } else {
-        note.textContent = `Add ${formatRs(3000 - subtotal)} more for Free Delivery`;
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
       }
-
-      const wrap = document.getElementById("cartItemsContainer");
-      if (!cart.length) {
-        wrap.innerHTML = `<div class="text-center py-16 text-espresso-500 text-sm">Your bag is currently empty.<br><button onclick="toggleCart(false)" class="mt-3 text-rosegold-600 font-semibold underline">Start shopping</button></div>`;
-        return;
-      }
-
-      wrap.innerHTML = cart.map((item, idx) => `
-        <div class="flex items-center gap-3 p-3 rounded-2xl border border-blush-200 bg-blush-50/40">
-          <div class="w-14 h-14 rounded-xl bg-white border border-blush-200 flex items-center justify-center text-2xl shrink-0">${item.icon}</div>
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-semibold text-espresso-900 truncate">${item.name}</p>
-            <p class="text-xs text-espresso-500">${item.option}</p>
-            <p class="text-xs font-bold text-rosegold-700 mt-0.5">${formatRs(item.price)}</p>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 rounded-full border border-blush-200 bg-white text-xs font-bold">−</button>
-            <span class="w-5 text-center text-xs font-semibold">${item.qty}</span>
-            <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 rounded-full border border-blush-200 bg-white text-xs font-bold">+</button>
-          </div>
-        </div>
-      `).join("");
+      saveAndRenderCart();
     }
 
-    function toggleCart(open) {
-      document.getElementById("cartDrawer").classList.toggle("hidden", !open);
-      if (open) updateCartUI();
+    function filterFromBanner(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderProducts();
+      document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
     }
 
-    function goToCheckout() {
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+    // Drawer Controls
+    const cartDrawer = document.getElementById("cartDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    function openCart() {
+      cartDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+    }
+    function closeCart() {
+      cartDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+    }
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    drawerBackdrop.addEventListener("click", closeCart);
+    document.getElementById("goCheckoutBtn").addEventListener("click", closeCart);
+
+    // Payment Method Toggle
+    const codCard = document.getElementById("codCard");
+    const jcCard = document.getElementById("jcCard");
+    const jazzcashNote = document.getElementById("jazzcashNote");
+    document.querySelectorAll('input[name="payment"]').forEach(radio => {
+      radio.addEventListener("change", (e) => {
+        const isJC = e.target.value === "JazzCash";
+        codCard.classList.toggle("active", !isJC);
+        jcCard.classList.toggle("active", isJC);
+        jazzcashNote.classList.toggle("show", isJC);
+      });
+    });
+
+    // Checkout Submit
+    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+      e.preventDefault();
       if (!cart.length) {
         showToast("Please add items to your bag first");
         return;
       }
-      toggleCart(false);
-      showView("checkout");
-    }
-
-    function toggleJazzCashBox() {
-      const selected = document.querySelector('input[name="payment"]:checked').value;
-      document.getElementById("jazzCashDetails").classList.toggle("hidden", selected !== "JazzCash / Easypaisa");
-    }
-
-    function copyJazzCash(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      navigator.clipboard.writeText("03499557890");
-      showToast("JazzCash number copied: 03499557890");
-    }
-
-    function renderCheckoutSummary() {
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const delivery = subtotal >= 3000 || subtotal === 0 ? 0 : 250;
-      const total = subtotal + delivery;
-
-      document.getElementById("checkoutItems").innerHTML = cart.map(i => `
-        <div class="flex items-center justify-between text-xs sm:text-sm">
-          <span class="text-espresso-700 truncate pr-2">${i.icon} ${i.name} (${i.option}) × ${i.qty}</span>
-          <span class="font-semibold text-espresso-900 shrink-0">${formatRs(i.price * i.qty)}</span>
-        </div>
-      `).join("");
-
-      document.getElementById("checkoutSubtotal").textContent = formatRs(subtotal);
-      document.getElementById("checkoutDelivery").textContent = delivery === 0 ? "FREE" : formatRs(delivery);
-      document.getElementById("checkoutTotal").textContent = formatRs(total);
-
-      if (currentUser && currentUser.name) {
-        document.getElementById("shipName").value = currentUser.name;
-      }
-    }
-
-    function placeOrder(e) {
-      e.preventDefault();
-      if (!cart.length) return;
-      const name = document.getElementById("shipName").value;
-      const city = document.getElementById("shipCity").value;
+      const name = document.getElementById("custName").value.trim();
+      const email = document.getElementById("custEmail").value.trim();
       const payment = document.querySelector('input[name="payment"]:checked').value;
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const delivery = subtotal >= 3000 ? 0 : 250;
-      const total = subtotal + delivery;
-      const orderId = "GB-" + Math.floor(1000 + Math.random() * 9000);
+      const orderId = "GB-" + Math.floor(100000 + Math.random() * 900000);
 
-      const paymentNote = payment === "JazzCash / Easypaisa"
-        ? `<p class="pt-2 mt-2 border-t border-blush-200 text-rosegold-700">Please send <strong>${formatRs(total)}</strong> to JazzCash: <strong>03499557890</strong> to confirm dispatch.</p>`
-        : "";
-
-      document.getElementById("confirmedOrderId").textContent = "#" + orderId;
-      document.getElementById("confirmedSummary").innerHTML = `
-        <p><span class="text-espresso-500">Customer:</span> <strong>${name}</strong></p>
-        <p><span class="text-espresso-500">City:</span> <strong>${city}</strong></p>
-        <p><span class="text-espresso-500">Payment:</span> <strong>${payment}</strong></p>
-        <p><span class="text-espresso-500">Total Amount:</span> <strong class="text-rosegold-700">${formatRs(total)}</strong></p>
-        ${paymentNote}
-      `;
+      alert(
+        `Thank you, ${name}!\n\n` +
+        `Order ID: ${orderId}\n` +
+        `Payment Method: ${payment}\n` +
+        `Confirmation Email: ${email}\n\n` +
+        `For any queries, email us at support@glowblushcosmetics.me`
+      );
 
       cart = [];
-      saveCart();
-      showView("confirmation");
-    }
+      saveAndRenderCart();
+      e.target.reset();
+      codCard.classList.add("active");
+      jcCard.classList.remove("active");
+      jazzcashNote.classList.remove("show");
+    });
 
-    function continueShopping() {
-      showView("shop");
-    }
-
-    function setAuthMode(mode) {
-      authMode = mode;
-      const isSignup = mode === "signup";
-      document.getElementById("signupNameField").classList.toggle("hidden", !isSignup);
-      document.getElementById("authTitle").textContent = isSignup ? "Create Account" : "Welcome Back";
-      document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Account" : "Login to Account";
-      document.getElementById("tabLogin").className = !isSignup
-        ? "py-2 text-xs sm:text-sm font-semibold rounded-full bg-white text-espresso-900 shadow-sm transition"
-        : "py-2 text-xs sm:text-sm font-semibold rounded-full text-espresso-500 hover:text-espresso-900 transition";
-      document.getElementById("tabSignup").className = isSignup
-        ? "py-2 text-xs sm:text-sm font-semibold rounded-full bg-white text-espresso-900 shadow-sm transition"
-        : "py-2 text-xs sm:text-sm font-semibold rounded-full text-espresso-500 hover:text-espresso-900 transition";
-    }
-
-    function handleAuthSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById("authEmail").value.trim();
-      const name = document.getElementById("authName").value.trim() || email.split("@")[0];
-      currentUser = { name, email };
-      localStorage.setItem("gb_user", JSON.stringify(currentUser));
-      updateAuthUI();
-      showToast(`Welcome, ${currentUser.name}!`);
-      showView("shop");
-    }
-
-    function continueAsGuest() {
-      showToast("Continuing as Guest");
-      showView("shop");
-    }
-
-    function logoutUser() {
-      currentUser = null;
-      localStorage.removeItem("gb_user");
-      updateAuthUI();
-      showToast("Logged out successfully");
-    }
-
-    function updateAuthUI() {
-      const btnLabel = document.getElementById("authBtnLabel");
-      const panel = document.getElementById("loggedInPanel");
-      if (currentUser) {
-        btnLabel.textContent = currentUser.name.split(" ")[0];
-        document.getElementById("loggedInUserText").textContent = `${currentUser.name} (${currentUser.email})`;
-        panel.classList.remove("hidden");
-      } else {
-        btnLabel.textContent = "Login";
-        panel.classList.add("hidden");
-      }
-    }
-
-    // Initialize
-    renderCategories();
     renderProducts();
-    updateCartUI();
-    updateAuthUI();
+    saveAndRenderCart();
   </script>
 </body>
 </html>
+
