@@ -1566,6 +1566,8 @@
 
       if (error) {
         showToast("Could not save order. Please try again.");
+        alert("Error: " + error.message);
+
         console.error("Supabase Error:", error);
         return;
       }
