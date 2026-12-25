@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowBlush Cosmetics — Makeup &amp; Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff6f9;
+      --surface: #ffffff;
+      --pink-light: #ffe4ee;
+      --pink-soft: #f9b8d0;
+      --pink: #e95a94;
+      --pink-dark: #c93b76;
+      --black: #181417;
+      --muted: #6e5f68;
+      --border: #f3d6e2;
+      --shadow: 0 12px 34px rgba(233, 90, 148, 0.12);
+      --radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--black);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    /* Top Announcement Bar */
+    .announcement {
+      background: var(--black);
+      color: #ffe4ee;
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--black);
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      color: var(--pink);
+      font-style: italic;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    nav ul a:hover {
+      color: var(--pink);
+    }
+
+    .cart-btn {
+      background: var(--pink-light);
+      color: var(--black);
+      border: 1px solid var(--pink-soft);
+      padding: 9px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.25s;
+    }
+
+    .cart-btn:hover {
+      background: var(--pink);
+      color: #ffffff;
+      border-color: var(--pink);
+    }
+
+    .cart-count {
+      background: var(--black);
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1280px;
+      margin: 28px auto 0;
+      padding: 0 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ffe3ee 0%, #fff4f8 55%, #ffd9e8 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      min-height: 490px;
+    }
+
+    .hero-text {
+      padding: 60px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      width: fit-content;
+      background: #ffffff;
+      color: var(--pink-dark);
+      border: 1px solid var(--pink-soft);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      line-height: 1.12;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+
+    .hero-text h1 em {
+      color: var(--pink);
+      font-style: italic;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 460px;
+      margin-bottom: 28px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--pink);
+      color: #ffffff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.25s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--pink-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(201, 59, 118, 0.28);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--black);
+      border: 1px solid var(--pink-soft);
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: 0.25s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--black);
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 68px 24px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.55rem);
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 em {
+      color: var(--pink);
+      font-style: italic;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Categories Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .cat-card {
+      position: relative;
+      height: 310px;
+      border-radius: 24px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .cat-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .cat-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(24, 20, 23, 0.78), rgba(24, 20, 23, 0.08));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px;
+      color: #ffffff;
+    }
+
+    .cat-overlay h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      margin-bottom: 4px;
+    }
+
+    .cat-overlay span {
+      font-size: 0.85rem;
+      color: #ffd6e6;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      background: #ffffff;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--black);
+      color: #ffe4ee;
+      border-color: var(--black);
+    }
+
+    .search-input {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--black);
+      padding: 10px 18px;
+      border-radius: 999px;
+      min-width: 240px;
+      outline: none;
+      font-size: 0.88rem;
+    }
+
+    .search-input:focus {
+      border-color: var(--pink);
+    }
+
+    /* Product Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 265px;
+      overflow: hidden;
+      background: var(--pink-light);
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--pink-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .view-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(24, 20, 23, 0.82);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: 0.25s;
+    }
+
+    .product-card:hover .view-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pink);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--black);
+    }
+
+    .add-btn {
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      border: 1px solid var(--pink-soft);
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--pink);
+      color: #ffffff;
+      border-color: var(--pink);
+    }
+
+    /* Product Quick-View Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 20, 23, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .product-modal {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 820px;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(24, 20, 23, 0.28);
+      animation: modalIn 0.25s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--black);
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-img {
+      background: var(--pink-light);
+      height: 100%;
+      min-height: 380px;
+    }
+
+    .modal-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-cat {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .modal-price {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+
+    .modal-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    .modal-details {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--black);
+      margin-bottom: 22px;
+    }
+
+    /* Checkout Section */
+    .checkout-wrapper {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--black);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--black);
+      padding: 11px 14px;
+      border-radius: 12px;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--pink);
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pay-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .pay-card input {
+      accent-color: var(--pink);
+    }
+
+    .pay-card.active {
+      border-color: var(--pink);
+      background: var(--pink-light);
+    }
+
+    .jazzcash-note {
+      display: none;
+      background: #fff2f7;
+      border: 1px dashed var(--pink);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.85rem;
+      color: var(--black);
+      margin-bottom: 18px;
+    }
+
+    .jazzcash-note.show {
+      display: block;
+    }
+
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      height: fit-content;
+    }
+
+    .summary-box h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 14px;
+      font-size: 1.35rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--black);
+      padding-top: 12px;
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 20, 23, 0.5);
+      z-index: 200;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: min(400px, 100vw);
+      height: 100vh;
+      background: #ffffff;
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      box-shadow: -10px 0 40px rgba(24, 20, 23, 0.15);
+      transition: right 0.3s ease;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--pink-soft);
+      background: var(--bg);
+      color: var(--black);
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: #f6e7ee;
+      padding: 48px 24px 28px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--pink-soft);
+      margin-bottom: 12px;
+    }
+
+    .footer-col p, .footer-col a {
+      display: block;
+      color: #d7c7d0;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-col a:hover {
+      color: var(--pink);
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 28px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      color: #c5b4be;
+      font-size: 0.82rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--black);
+      color: #ffe4ee;
+      font-weight: 500;
+      padding: 11px 22px;
+      border-radius: 999px;
+      z-index: 400;
+      transition: transform 0.3s ease;
+      font-size: 0.88rem;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      .hero-image {
+        min-height: 320px;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .checkout-wrapper, .product-modal {
+        grid-template-columns: 1fr;
+      }
+      .modal-img {
+        min-height: 260px;
+        max-height: 300px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        display: none;
+      }
+      .hero-text {
+        padding: 40px 26px;
+      }
+      .cat-grid, .product-grid, .form-grid, .payment-options, .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement">
+    GlowBlush Cosmetics &bull; Makeup &amp; Jewelry &bull; COD &amp; JazzCash Across Pakistan
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Glow<span>Blush</span></a>
+      <nav>
+        <ul>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#shop">Shop All</a></li>
+          <li><a href="#checkout">Checkout</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="cart-btn" id="openCartBtn">
+        Bag <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-card">
+      <div class="hero-text">
+        <span class="hero-pill">The Girly Edit &bull; 2026</span>
+        <h1>Pretty Things for Your <em>Everyday Glow</em></h1>
+        <p>Curated velvet lipsticks, dreamy eyeshadow palettes, soft blushes, and dainty gold jewelry — thoughtfully picked to make every look effortless.</p>
+        <div class="hero-btns">
+          <a href="#shop" class="btn-primary">Shop Collection</a>
+          <a href="#categories" class="btn-secondary">Browse Categories</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=85" alt="GlowBlush Makeup & Cosmetics" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section id="categories">
+    <div class="section-head">
+      <h2>Shop by <em>Category</em></h2>
+      <p>Choose your favorite vibe — glam makeup or timeless everyday jewelry.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterFromBanner('Makeup')">
+        <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=1000&q=85" alt="Makeup & Cosmetics" />
+        <div class="cat-overlay">
+          <h3>Makeup &amp; Cosmetics</h3>
+          <span>Lipsticks, Blushes, Palettes &amp; Brushes</span>
+        </div>
+      </div>
+      <div class="cat-card" onclick="filterFromBanner('Jewelry')">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=85" alt="Jewelry Collection" />
+        <div class="cat-overlay">
+          <h3>Jewelry</h3>
+          <span>Necklaces, Pearl Drops &amp; Dainty Rings</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <section id="shop">
+    <div class="section-head">
+      <h2>Our <em>Favorites</em></h2>
+      <p>Click any photo to view full details &amp; description.</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-cat="All">All</button>
+        <button class="filter-btn" data-cat="Makeup">Makeup</button>
+        <button class="filter-btn" data-cat="Jewelry">Jewelry</button>
+      </div>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search lipstick, blush, earrings..." />
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- Checkout Section -->
+  <section id="checkout">
+    <div class="section-head">
+      <h2>Complete Your <em>Order</em></h2>
+      <p>Fast delivery across Pakistan with Cash on Delivery or JazzCash.</p>
+    </div>
+
+    <div class="checkout-wrapper">
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName">Full Name *</label>
+            <input type="text" id="custName" required placeholder="Ayesha Khan" />
+          </div>
+          <div class="form-group">
+            <label for="custEmail">Email Address *</label>
+            <input type="email" id="custEmail" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Phone / WhatsApp *</label>
+            <input type="tel" id="custPhone" required placeholder="03XX-XXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label for="custCity">City *</label>
+            <input type="text" id="custCity" required placeholder="Sialkot / Lahore / Karachi" />
+          </div>
+          <div class="form-group full">
+            <label for="custAddress">Complete Delivery Address *</label>
+            <textarea id="custAddress" rows="3" required placeholder="House #, Street, Area / Sector"></textarea>
+          </div>
+        </div>
+
+        <label style="display:block; font-size:0.84rem; font-weight:500; margin-bottom:10px;">Payment Method *</label>
+        <div class="payment-options">
+          <label class="pay-card active" id="codCard">
+            <input type="radio" name="payment" value="Cash on Delivery" checked />
+            Cash on Delivery (COD)
+          </label>
+          <label class="pay-card" id="jcCard">
+            <input type="radio" name="payment" value="JazzCash" />
+            JazzCash Wallet
+          </label>
+        </div>
+
+        <div class="jazzcash-note" id="jazzcashNote">
+          <strong>JazzCash Payment:</strong> Order place karne ke baad payment screenshot aur Order ID hamari email
+          <a href="mailto:support@glowblushcosmetics.me" style="color:var(--pink-dark); text-decoration:underline;">support@glowblushcosmetics.me</a>
+          par bhej dein. Verification ke baad parcel dispatch hoga.
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;">Place Order</button>
+      </form>
+
+      <div class="summary-box">
+        <h3>Order Summary</h3>
+        <div id="summaryItems">
+          <p style="color:var(--muted); font-size:0.88rem;">Your bag is empty.</p>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>PKR 200</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="summaryTotal">PKR 0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <a href="#" class="brand" style="color:#ffffff; display:inline-block; margin-bottom:10px;">Glow<span>Blush</span></a>
+        <p>Curated Makeup, Cosmetics &amp; Jewelry designed for soft, bold, everyday beauty.</p>
+        <p>Instagram: @glowblush.cosmetics</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#categories">Categories</a>
+        <a href="#shop">Shop All</a>
+        <a href="#checkout">Checkout</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="mailto:support@glowblushcosmetics.me">support@glowblushcosmetics.me</a>
+        <p>Cash on Delivery &amp; JazzCash</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 GlowBlush Cosmetics &bull; All Rights Reserved &bull;
+      <a href="mailto:support@glowblushcosmetics.me" style="color:#f9b8d0;">support@glowblushcosmetics.me</a>
+    </div>
+  </footer>
+
+  <!-- Product Popup Modal -->
+  <div class="modal-backdrop" id="productModalBackdrop">
+    <div class="product-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+      <div class="modal-img">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <div class="modal-cat" id="modalCat"></div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="modal-price" id="modalPrice"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-details" id="modalDetails"></div>
+        <button class="btn-primary" id="modalAddBtn">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3 style="font-family:'Playfair Display', serif;">Your Bag</h3>
+      <button class="modal-close" id="closeCartBtn" style="position:static;">&times;</button>
+    </div>
+    <div class="drawer-items" id="drawerItems"></div>
+    <div>
+      <div class="summary-total" style="margin-bottom:14px;">
+        <span>Subtotal</span>
+        <span id="drawerSubtotal">PKR 0</span>
+      </div>
+      <a href="#checkout" class="btn-primary" style="display:block; text-align:center;" id="goCheckoutBtn">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Added to bag</div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Velvet Matte Lipstick — Rose Dusk",
+        category: "Makeup",
+        badge: "Bestseller",
+        price: 1450,
+        shortDesc: "Rich rose pigment with a soft, non-drying matte finish.",
+        fullDesc: "A creamy, ultra-pigmented lipstick crafted for comfortable all-day wear. Glides on smoothly without settling into lip lines, giving you that chic soft-matte rose pout from morning classes to evening dinners.",
+        details: "Finish: Soft Velvet Matte • Shade: Rose Dusk • Long-lasting up to 8 hours",
+        img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 2,
+        name: "Silk Glow Eyeshadow Palette",
+        category: "Makeup",
+        badge: "New",
+        price: 2950,
+        shortDesc: "12 dreamy pink, champagne & bronze shades for soft glam.",
+        fullDesc: "Featuring buttery mattes and luminous shimmers that blend effortlessly with a brush or fingertip. Whether you love a soft everyday pink wash or a sparkling evening look, this palette does it all.",
+        details: "Shades: 12 curated tones • Formula: Zero-fallout blendable powder",
+        img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 3,
+        name: "Blush Luxe Powder Compact",
+        category: "Makeup",
+        badge: "Trending",
+        price: 1850,
+        shortDesc: "Silky petal-pink blush for a natural, radiant flush.",
+        fullDesc: "Finely milled soft-focus blush that melts seamlessly into the skin for a fresh, doll-like glow. Buildable pigment lets you go from a subtle tint to a bold rosy pop in seconds.",
+        details: "Finish: Natural Luminous • Shade: Sweet Petal Pink • Mirror included",
+        img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 4,
+        name: "Pro Rose-Gold Brush Set",
+        category: "Makeup",
+        badge: "Essential",
+        price: 2400,
+        shortDesc: "Ultra-soft vegan brushes in sleek black & rose gold.",
+        fullDesc: "Complete your vanity with silky, cruelty-free bristles that pick up and blend powders, liquids, and creams flawlessly without shedding. Designed with aesthetic matte-black handles and rose-gold ferrules.",
+        details: "Includes: Face, Blush, Contour & Eye blending brushes • Vegan bristles",
+        img: "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 5,
+        name: "Gold Layered Chain Necklace",
+        category: "Jewelry",
+        badge: "Limited",
+        price: 2150,
+        shortDesc: "Dainty 18k gold-plated layered chain for effortless chic.",
+        fullDesc: "Elevate any outfit instantly with this delicate double-layered gold chain. Lightweight, skin-friendly, and designed to layer beautifully over everyday tops or festive wear.",
+        details: "Plating: 18k Gold Tone • Clasp: Adjustable lobster lock • Lightweight",
+        img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 6,
+        name: "Pearl & Gold Drop Earrings",
+        category: "Jewelry",
+        badge: "Bestseller",
+        price: 1650,
+        shortDesc: "Classic luminous pearls paired with sleek gold polish.",
+        fullDesc: "Timeless, feminine, and super lightweight. These pearl drop earrings add an instant touch of grace to university outfits, dinners, and special occasions without feeling heavy.",
+        details: "Style: Drop Earrings • Finish: Polished Gold & Faux Pearl • Hypoallergenic",
+        img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 7,
+        name: "Crystal Solitaire Ring Set",
+        category: "Jewelry",
+        badge: "New",
+        price: 1350,
+        shortDesc: "Stackable minimal gold rings with sparkling stones.",
+        fullDesc: "Mix, match, and stack your way. This feminine ring set features delicate gold bands accented with clear, light-catching crystals that sparkle gently with every movement.",
+        details: "Material: Gold-toned alloy & cubic zirconia • Set of stackable rings",
+        img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85"
+      },
+      {
+        id: 8,
+        name: "Luminous Liquid Foundation",
+        category: "Makeup",
+        badge: "Top Rated",
+        price: 2600,
+        shortDesc: "Breathable smooth coverage with a glowing satin finish.",
+        fullDesc: "Lightweight yet buildable foundation that evens out skin tone while keeping a fresh, healthy radiance. Comfortable for long wear without feeling cakey or heavy.",
+        details: "Coverage: Medium to Full • Finish: Satin Glow • Suitable for all skin types",
+        img: "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=900&q=85"
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("glowblush_cart") || "[]");
+    let activeCategory = "All";
+    let currentModalProduct = null;
+
+    const productGrid = document.getElementById("productGrid");
+    const cartCount = document.getElementById("cartCount");
+    const drawerItems = document.getElementById("drawerItems");
+    const drawerSubtotal = document.getElementById("drawerSubtotal");
+    const summaryItems = document.getElementById("summaryItems");
+    const summaryTotal = document.getElementById("summaryTotal");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(q) || p.shortDesc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        productGrid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center;">No products found.</p>`;
+        return;
+      }
+
+      productGrid.innerHTML = filtered.map(p => `
+        <article class="product-card" onclick="openProductModal(${p.id})">
+          <div class="product-img-wrap">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            <span class="badge">${p.badge}</span>
+            <span class="view-hint">View Details</span>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">${p.category}</div>
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-desc">${p.shortDesc}</p>
+            <div class="product-bottom">
+              <span class="price">PKR ${p.price.toLocaleString()}</span>
+              <button class="add-btn" onclick="event.stopPropagation(); addToCart(${p.id})">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /* Product Popup Modal */
+    const modalBackdrop = document.getElementById("productModalBackdrop");
+    function openProductModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      currentModalProduct = p;
+      document.getElementById("modalImg").src = p.img;
+      document.getElementById("modalImg").alt = p.name;
+      document.getElementById("modalCat").textContent = p.category;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalPrice").textContent = `PKR ${p.price.toLocaleString()}`;
+      document.getElementById("modalDesc").textContent = p.fullDesc;
+      document.getElementById("modalDetails").textContent = p.details;
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeProductModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeProductModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeProductModal();
+    });
+    document.getElementById("modalAddBtn").addEventListener("click", () => {
+      if (currentModalProduct) {
+        addToCart(currentModalProduct.id);
+        closeProductModal();
+      }
+    });
+
+    function saveAndRenderCart() {
+      localStorage.setItem("glowblush_cart", JSON.stringify(cart));
+      const totalQty = cart.reduce((s, item) => s + item.qty, 0);
+      const subtotal = cart.reduce((s, item) => s + item.price * item.qty, 0);
+
+      cartCount.textContent = totalQty;
+      drawerSubtotal.textContent = `PKR ${subtotal.toLocaleString()}`;
+
+      if (!cart.length) {
+        drawerItems.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:40px;">Your bag is empty.</p>`;
+        summaryItems.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">Your bag is empty.</p>`;
+        summaryTotal.textContent = "PKR 0";
+        return;
+      }
+
+      drawerItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}" />
+          <div style="flex:1; font-size:0.85rem;">
+            <div><strong>${item.name}</strong></div>
+            <div style="color:var(--pink-dark); font-weight:600;">PKR ${(item.price * item.qty).toLocaleString()}</div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      summaryItems.innerHTML = cart.map(item => `
+        <div class="summary-row">
+          <span>${item.name} &times; ${item.qty}</span>
+          <span>PKR ${(item.price * item.qty).toLocaleString()}</span>
+        </div>
+      `).join("");
+
+      summaryTotal.textContent = `PKR ${(subtotal + 200).toLocaleString()}`;
+    }
+
+    function addToCart(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...prod, qty: 1 });
+      saveAndRenderCart();
+      showToast(`${prod.name} added to bag`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveAndRenderCart();
+    }
+
+    function filterFromBanner(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderProducts();
+      document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+    // Cart Drawer Controls
+    const cartDrawer = document.getElementById("cartDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    function openCart() { cartDrawer.classList.add("open"); drawerBackdrop.classList.add("open"); }
+    function closeCart() { cartDrawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); }
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    drawerBackdrop.addEventListener("click", closeCart);
+    document.getElementById("goCheckoutBtn").addEventListener("click", closeCart);
+
+    // Payment Method Toggle
+    const codCard = document.getElementById("codCard");
+    const jcCard = document.getElementById("jcCard");
+    const jazzcashNote = document.getElementById("jazzcashNote");
+    document.querySelectorAll('input[name="payment"]').forEach(radio => {
+      radio.addEventListener("change", (e) => {
+        const isJC = e.target.value === "JazzCash";
+        codCard.classList.toggle("active", !isJC);
+        jcCard.classList.toggle("active", isJC);
+        jazzcashNote.classList.toggle("show", isJC);
+      });
+    });
+
+    // Checkout Submit
+    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!cart.length) {
+        showToast("Please add items to your bag first");
+        return;
+      }
+      const name = document.getElementById("custName").value.trim();
+      const email = document.getElementById("custEmail").value.trim();
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+      const orderId = "GB-" + Math.floor(100000 + Math.random() * 900000);
+
+      alert(
+        `Thank you, ${name}!\n\n` +
+        `Order ID: ${orderId}\n` +
+        `Payment Method: ${payment}\n` +
+        `Confirmation Email: ${email}\n\n` +
+        `Questions? Contact us at support@glowblushcosmetics.me`
+      );
+
+      cart = [];
+      saveAndRenderCart();
+      e.target.reset();
+      codCard.classList.add("active");
+      jcCard.classList.remove("active");
+      jazzcashNote.classList.remove("show");
+    });
+
+    renderProducts();
+    saveAndRenderCart();
+  </script>
+</body>
+</html>
